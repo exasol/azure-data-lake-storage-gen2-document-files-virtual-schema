@@ -25,7 +25,6 @@ Code name:
 * Updated `com.exasol:virtual-schema-common-document-files:10.0.1` to `10.0.2`
 * Updated `org.jacoco:org.jacoco.agent:0.8.15` to `0.8.16`
 * Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
-* Updated `org.slf4j:slf4j-jdk14:1.7.36` to `2.0.20`
 
 ### Plugin Dependency Updates
 
