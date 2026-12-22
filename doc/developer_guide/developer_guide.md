@@ -3,8 +3,13 @@
 This guide contains information for developers.
 
 ## Credentials
-Since we don't have an emulator most tests are run on an actual datalake storage account.
-You got to provide an `accountkey.txt` and `accountname.txt` file with the corresponding values for the datalake storage account (key and account name) if you want to run the tests locally.
+
+The integration tests use an existing Azure Data Lake Storage Gen2 account. To obtain its credentials and run the tests locally:
+
+1. In the [Azure portal](https://portal.azure.com/), open **Storage accounts** and select the test storage account.
+2. Copy the storage account name and save it in `accountname.txt` in the project root.
+3. In the account's menu, select **Security + networking** > **Access keys**, then select **Show keys**.
+4. Copy the **Key** value for `key1` or `key2` and save it in `accountkey.txt` in the project root. Use the key itself, not the connection string.
 
 ## Running Regression Test
 
@@ -23,9 +28,9 @@ You can control the log output produced by the Virtual Schema with the following
 | System property                          | Meaning                                  | Default value |
 |------------------------------------------|------------------------------------------|---------------|
 | `com.exasol.virtualschema.debug.address` | Sets host and port of the log receiver   | `null`        |
-| `com.exasol.virtualschema.debug.level`   | Sets the log level                       | `ALL`         | 
+| `com.exasol.virtualschema.debug.level`   | Sets the log level                       | `ALL`         |
 
-See also: [Remote Logging](https://docs.exasol.com/db/latest/database_concepts/virtual_schema/logging.htm) 
+See also: [Remote Logging](https://docs.exasol.com/db/latest/database_concepts/virtual_schema/logging.htm)
 
 ## Debugging & Profiling
 
