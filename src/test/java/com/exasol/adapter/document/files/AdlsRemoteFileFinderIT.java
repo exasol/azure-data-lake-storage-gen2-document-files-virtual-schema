@@ -108,8 +108,10 @@ class AdlsRemoteFileFinderIT {
      * Regression test: {@link AdlsRemoteFileFinder#loadFiles()} must scope its listing to the static prefix
      * directory and complete within 1 second, regardless of how large the noise tree is.
      *
-     * <p>Each row defines a noise tree (files the finder must ignore). The target tree is always
-     * 10 files at depth 1. Columns: noiseFileCount, noiseTreeDepth.</p>
+     * <p>
+     * Each row defines a noise tree (files the finder must ignore). The target tree is always
+     * 10 files at depth 1. Columns: noiseFileCount, noiseTreeDepth.
+     * </p>
      */
     @Tag("regression")
     @ParameterizedTest
@@ -131,8 +133,7 @@ class AdlsRemoteFileFinderIT {
 
         final List<RemoteFile> foundFiles = new ArrayList<>();
         assertTimeout(Duration.ofSeconds(1), () -> adlsRemoteFileFinder.loadFiles()
-                .forEachRemaining(foundFiles::add)
-        );
+                .forEachRemaining(foundFiles::add));
 
         assertThat(foundFiles, hasSize(targetFileCount));
     }

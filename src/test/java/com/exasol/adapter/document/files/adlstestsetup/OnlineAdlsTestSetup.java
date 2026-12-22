@@ -1,14 +1,14 @@
 package com.exasol.adapter.document.files.adlstestsetup;
 
-import com.azure.storage.common.StorageSharedKeyCredential;
-import com.azure.storage.file.datalake.DataLakeServiceClient;
-import com.azure.storage.file.datalake.DataLakeServiceClientBuilder;
-
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
+
+import com.azure.storage.common.StorageSharedKeyCredential;
+import com.azure.storage.file.datalake.DataLakeServiceClient;
+import com.azure.storage.file.datalake.DataLakeServiceClientBuilder;
 
 public class OnlineAdlsTestSetup implements AdlsTestSetup {
     private static final String ACCOUNTKEY_FILE = "accountkey.txt";
@@ -18,31 +18,37 @@ public class OnlineAdlsTestSetup implements AdlsTestSetup {
     private final String accountName;
 
     public OnlineAdlsTestSetup() {
-        if (!Files.exists(Path.of(ACCOUNTKEY_FILE))) {
-            throw new IllegalStateException("Could not find " + ACCOUNTKEY_FILE
-                    + ". Please create a Azure Data Lake Storage Gen 2 account, get the key string and store it in this project in "
-                    + ACCOUNTKEY_FILE + ".");
-        }
-        if (!Files.exists(Path.of(ACCOUNTNAME_FILE))) {
-            throw new IllegalStateException("Could not find " + ACCOUNTNAME_FILE
-                    + ". Please create a Azure Data Lake Storage Gen 2 account, get the key string and store it in this project in "
-                    + ACCOUNTNAME_FILE + ".");
-        }
+        this(Path.of(ACCOUNTNAME_FILE), Path.of(ACCOUNTKEY_FILE));
+    }
+
+    OnlineAdlsTestSetup(final Path accountNameFile, final Path accountKeyFile) {
         try {
-            this.accountKey = Files.readString(Path.of(ACCOUNTKEY_FILE)).replace("\n", "").replace("\r", "");
-            this.accountName = Files.readString(Path.of(ACCOUNTNAME_FILE)).replace("\n", "").replace("\r", "");
-            StorageSharedKeyCredential sharedKeyCredential =
-                    new StorageSharedKeyCredential(this.accountName, accountKey);
-            DataLakeServiceClientBuilder builder = new DataLakeServiceClientBuilder();
+            this.accountName = readCredential(accountNameFile);
+            this.accountKey = readCredential(accountKeyFile);
+            final StorageSharedKeyCredential sharedKeyCredential = new StorageSharedKeyCredential(this.accountName, accountKey);
+            final DataLakeServiceClientBuilder builder = new DataLakeServiceClientBuilder();
 
             builder.credential(sharedKeyCredential);
-            String endPointStr = "https://" + this.accountName + ".dfs.core.windows.net";
+            final String endPointStr = "https://" + this.accountName + ".dfs.core.windows.net";
             builder.endpoint(endPointStr);
             this.dataLakeServiceClient = builder.buildClient();
 
         } catch (final IOException exception) {
             throw new UncheckedIOException("Failed to read ADLS credentials from file.", exception);
         }
+    }
+
+    private static String readCredential(final Path file) throws IOException {
+        if (!Files.exists(file)) {
+            throw new IllegalStateException("Azure Data Lake credential file '" + file + "' is missing. "
+                    + "Provide the credential in this file");
+        }
+        final String value = Files.readString(file).replace("\n", "").replace("\r", "");
+        if (value.isBlank()) {
+            throw new IllegalStateException("Azure Data Lake credential file '" + file + "' is empty. "
+                    + "Provide the credential in this file");
+        }
+        return value;
     }
 
     @Override

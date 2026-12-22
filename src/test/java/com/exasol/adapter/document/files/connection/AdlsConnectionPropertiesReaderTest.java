@@ -17,8 +17,7 @@ class AdlsConnectionPropertiesReaderTest {
         assertAll(
                 () -> assertThat(properties.getAdlsStorageAccountName(), equalTo("my-accountname")),
                 () -> assertThat(properties.getAdlsStorageAccountKey(), equalTo("my-accountkey")),
-                () -> assertThat(properties.getAdlsContainerName(), equalTo("my-containername"))
-        );
+                () -> assertThat(properties.getAdlsContainerName(), equalTo("my-containername")));
 
     }
 
