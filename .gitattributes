@@ -18,6 +18,8 @@ cloudSetup/.terraform.lock.hcl linguist-generated=true
 .settings/org.eclipse.jdt.ui.prefs   linguist-generated=true
 
 src/assembly/all-dependencies.xml linguist-generated=true
+src/test/resources/logging.properties linguist-generated=true
+versionsMavenPluginRules.xml linguist-generated=true
 
 /mvnw linguist-generated=true
 /mvnw.cmd linguist-generated=true
