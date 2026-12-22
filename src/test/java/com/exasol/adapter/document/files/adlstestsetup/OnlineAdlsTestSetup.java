@@ -31,8 +31,7 @@ public class OnlineAdlsTestSetup implements AdlsTestSetup {
         try {
             this.accountKey = Files.readString(Path.of(ACCOUNTKEY_FILE)).replace("\n", "").replace("\r", "");
             this.accountName = Files.readString(Path.of(ACCOUNTNAME_FILE)).replace("\n", "").replace("\r", "");
-            StorageSharedKeyCredential sharedKeyCredential =
-                    new StorageSharedKeyCredential(this.accountName, accountKey);
+            StorageSharedKeyCredential sharedKeyCredential = new StorageSharedKeyCredential(this.accountName, accountKey);
             DataLakeServiceClientBuilder builder = new DataLakeServiceClientBuilder();
 
             builder.credential(sharedKeyCredential);

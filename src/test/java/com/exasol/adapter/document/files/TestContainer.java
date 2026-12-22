@@ -18,7 +18,7 @@ public class TestContainer implements AutoCloseable {
         this.adlsContainerName = containerName;
     }
 
-    //https://github.com/Azure/azure-sdk-for-java/issues/10180
+    // https://github.com/Azure/azure-sdk-for-java/issues/10180
     public void empty() {
         for (final PathItem path : dataLakeFileSystemClient.listPaths()) {
             if (path.isDirectory()) {

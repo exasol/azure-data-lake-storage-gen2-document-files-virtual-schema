@@ -16,7 +16,6 @@ import static java.util.Objects.requireNonNull;
 
 import java.util.Collections;
 
-
 /**
  * File finder for files on Azure Data Lake Storage Gen 2.
  */
@@ -30,7 +29,7 @@ public class AdlsRemoteFileFinder implements RemoteFileFinder {
      * @param filePattern          pattern to search for
      * @param connectionProperties connection information
      */
-    //the c'tor sets up a Data Lake Storage Container/File System client and saves the file pattern for internal operations.
+    // the c'tor sets up a Data Lake Storage Container/File System client and saves the file pattern for internal operations.
     public AdlsRemoteFileFinder(final StringFilter filePattern, final AdlsConnectionProperties connectionProperties) {
         this(filePattern, buildAdlsClient(connectionProperties).getFileSystemClient(connectionProperties.getAdlsContainerName()));
     }
@@ -52,14 +51,14 @@ public class AdlsRemoteFileFinder implements RemoteFileFinder {
     @SuppressWarnings("java:S2095") // executorServiceFactory is closed by CloseInjectIterator
     @Override
     public CloseableIterator<RemoteFile> loadFiles() {
-        //get the files info
+        // get the files info
         final CloseableIterator<AdlsObjectDescription> objectKeys = getQuickFilteredObjectKeys();
-        //filter files again
+        // filter files again
         final com.exasol.adapter.document.files.stringfilter.matcher.Matcher filePatternMatcher = this.filePattern
                 .getDirectoryIgnoringMatcher();
         final FilteringIterator<AdlsObjectDescription> filteredObjectKeys = new FilteringIterator<>(objectKeys,
                 adlsObject -> filePatternMatcher.matches(adlsObject.getName()));
-        //load all the files
+        // load all the files
         final ExecutorServiceFactory executorServiceFactory = new ExecutorServiceFactory();
         final CloseableIterator<RemoteFile> loadedFiles = new TransformingIterator<>(filteredObjectKeys,
                 description -> this.loadFile(description, executorServiceFactory));
@@ -96,8 +95,7 @@ public class AdlsRemoteFileFinder implements RemoteFileFinder {
                 .setPath(path); // requires an actual path, not a wildcard
 
         final CloseableIterator<PathItem> paths = new CloseableIteratorWrapper<>(
-                this.dlFileSystemClient.listPaths(options, null).iterator()
-        );
+                this.dlFileSystemClient.listPaths(options, null).iterator());
 
         final FilteringIterator<PathItem> files = new FilteringIterator<>(paths, item -> !item.isDirectory());
 
@@ -110,7 +108,7 @@ public class AdlsRemoteFileFinder implements RemoteFileFinder {
     }
 
     private RemoteFile loadFile(final AdlsObjectDescription fileDescription,
-                                final ExecutorServiceFactory executorServiceFactory) {
+            final ExecutorServiceFactory executorServiceFactory) {
         return new RemoteFile(fileDescription.getName(), fileDescription.getSize(),
                 new AdlsRemoteFileContent(this.dlFileSystemClient, fileDescription, executorServiceFactory));
     }

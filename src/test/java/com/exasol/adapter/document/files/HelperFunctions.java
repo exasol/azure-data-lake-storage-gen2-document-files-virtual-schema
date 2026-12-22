@@ -26,8 +26,10 @@ public class HelperFunctions {
      * Creates a balanced tree of {@code fileCount} files under {@code rootPath}, spread across {@code treeDepth}
      * directory levels.
      *
-     * <p>The branching factor per level is computed as {@code ceil(fileCount^(1/treeDepth))}, so files are
-     * distributed evenly across the tree.</p>
+     * <p>
+     * The branching factor per level is computed as {@code ceil(fileCount^(1/treeDepth))}, so files are
+     * distributed evenly across the tree.
+     * </p>
      *
      * @param rootPath           root directory for the tree (no leading/trailing slash)
      * @param fileCount          total number of files to create
@@ -51,8 +53,10 @@ public class HelperFunctions {
     /**
      * Builds the ADLS path for a single file in the tree.
      *
-     * <p>Each directory level uses {@code fileIndex % branchingFactor} (with successive integer-division
-     * of {@code fileIndex}) so that consecutive files fan out across different branches.</p>
+     * <p>
+     * Each directory level uses {@code fileIndex % branchingFactor} (with successive integer-division
+     * of {@code fileIndex}) so that consecutive files fan out across different branches.
+     * </p>
      *
      * @param rootPath        root directory prefix
      * @param fileIndex       zero-based index of the file
@@ -61,9 +65,9 @@ public class HelperFunctions {
      * @return full path, e.g. {@code rootPath/dir-2/dir-0/dir-1/file-7.json}
      */
     private static String buildFileTreePath(final String rootPath,
-                                            final int fileIndex,
-                                            final int treeDepth,
-                                            final int branchingFactor) {
+            final int fileIndex,
+            final int treeDepth,
+            final int branchingFactor) {
         final StringBuilder sb = new StringBuilder(rootPath);
 
         int shiftedIndex = fileIndex;
@@ -73,7 +77,6 @@ public class HelperFunctions {
 
         return sb.append("/file-").append(fileIndex).append(".json").toString();
     }
-
 
     public static void uploadBytesParallel(final Map<DataLakeFileClient, byte[]> fileClientMap) {
         if (fileClientMap.isEmpty()) {

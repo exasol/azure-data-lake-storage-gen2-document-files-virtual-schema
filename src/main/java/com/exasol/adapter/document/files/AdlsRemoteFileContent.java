@@ -10,7 +10,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.concurrent.Future;
 
-
 /**
  * {@link RemoteFileContent} for Azure Data Lake Storage Gen 2.
  */
@@ -23,12 +22,12 @@ class AdlsRemoteFileContent implements RemoteFileContent {
     /**
      * Create a new instance of {@link AdlsRemoteFileContent}.
      *
-     * @param dlFileSystemClient ADLS dlFileSystemClient
-     * @param fileToRead         file to read
+     * @param dlFileSystemClient     ADLS dlFileSystemClient
+     * @param fileToRead             file to read
      * @param executorServiceFactory ExecutorServiceFactory
      */
     public AdlsRemoteFileContent(final DataLakeFileSystemClient dlFileSystemClient, final AdlsObjectDescription fileToRead,
-                                 final ExecutorServiceFactory executorServiceFactory) {
+            final ExecutorServiceFactory executorServiceFactory) {
         this.dlFilesystemClient = dlFileSystemClient;
         this.fileToRead = fileToRead;
         this.executorServiceFactory = executorServiceFactory;

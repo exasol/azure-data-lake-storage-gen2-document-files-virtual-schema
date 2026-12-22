@@ -53,7 +53,7 @@ class AdlsRandomAccessInputStream extends RandomAccessInputStream {
             FileRange fr = new FileRange(position, 1L);
             sOptions.setRange(fr);
             var stream = this.dlFileClient.openInputStream(sOptions);
-            try (var inputStream = stream.getInputStream()){
+            try (var inputStream = stream.getInputStream()) {
                 data = inputStream.readNBytes(1);
             } catch (final IOException exception) {
                 throw getReadFailedException(exception);
@@ -67,7 +67,7 @@ class AdlsRandomAccessInputStream extends RandomAccessInputStream {
 
     @Override
     public int read(final byte[] targetBuffer, final int offset, final int length) {
-        LOGGER.log(Level.FINEST, "read - length: {0} - offset: {1}", new Object[]{length, offset});
+        LOGGER.log(Level.FINEST, "read - length: {0} - offset: {1}", new Object[] { length, offset });
         if (length == 0) {
             return 0;
         }
@@ -78,7 +78,7 @@ class AdlsRandomAccessInputStream extends RandomAccessInputStream {
             FileRange fr = new FileRange(position, (long) actualReadLength);
             sOptions.setRange(fr);
             var stream = this.dlFileClient.openInputStream(sOptions);
-            try (var inputStream = stream.getInputStream()){
+            try (var inputStream = stream.getInputStream()) {
                 actualReadLength = inputStream.read(targetBuffer);
             } catch (final IOException exception) {
                 throw getReadFailedException(exception);
