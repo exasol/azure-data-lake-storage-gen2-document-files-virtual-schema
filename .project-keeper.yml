@@ -5,11 +5,12 @@ sources:
       - integration_tests
       - udf_coverage
       - jar_artifact
+      - mockito_agent
 build:
   runnerOs: ubuntu-latest
   exasolDbVersions:
     - "2026.1.2" # Latest version
-    - "2025.1.16" # Latest LTS version
+    - "2025.1.17" # Latest LTS version
   workflows:
     - name: ci-build.yml
       stepCustomizations:
