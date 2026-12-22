@@ -47,9 +47,15 @@ class AdlsDocumentFilesAdapterIT extends AbstractDocumentFilesAdapterIT {
 
     @AfterAll
     static void afterAll() throws Exception {
-        testContainer.close();
-        setup.close();
-        adlsTestSetup.close();
+        if (testContainer != null) {
+            testContainer.close();
+        }
+        if (setup != null) {
+            setup.close();
+        }
+        if (adlsTestSetup != null) {
+            adlsTestSetup.close();
+        }
     }
 
     @AfterEach
